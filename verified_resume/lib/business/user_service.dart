@@ -2,6 +2,7 @@ import 'package:verified_resume/models/user.dart';
 
 class UserService {
   List<User> users = [];
+  List<User> _favoriteUsers = [];
 
   UserService() {
     users.add(User(username: 'user1', email: 'user1@example.com', password: 'aaa'));
@@ -10,5 +11,12 @@ class UserService {
 
   List<User> getAllUsers() {
     return List<User>.from(users); 
+  }
+    List<User> getFavoriteUsers() {
+    return List<User>.from(_favoriteUsers);
+  }
+
+  void addToFavorites(User user) {
+    _favoriteUsers.add(user);
   }
 }

@@ -9,7 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-    card_swiper: ^3.0.1
+  flutter_swipable: ^1.2.1
+cupertino_icons: ^1.0.6
 
 dev_dependencies:
   flutter_test:

@@ -13,7 +13,7 @@ class LoginPage extends StatelessWidget {
       (user) => user.username == username && user.password == password,
       orElse: () => throw FormatException('not found'),
     );
-      Navigator.pushNamed(context, '/success');
+      Navigator.pushNamed(context, '/home');
   }
 
   @override
