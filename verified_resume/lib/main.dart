@@ -1,3 +1,4 @@
+import 'package:verified_resume/home.dart';
 import 'package:verified_resume/pages/bottom_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:verified_resume/cards.dart';
@@ -16,26 +17,26 @@ class myApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: bottomNavigationBar(),
+      home: LoginPage(),
     );
   }
 }
 
-void main() {
-  final UserService _userService = UserService();
+// void main() {
+//   final UserService _userService = UserService();
 
-  runApp(MaterialApp(
-    title: 'Login Demo',
-    theme: ThemeData(
-      primarySwatch: Colors.blue,
-    ),
-    initialRoute: '/home',
-    routes: {
-      '/login': (context) => LoginPage(),
-      '/fail': (context) => FailPage(),
-      '/home': (context) => HomePage(userService: _userService), 
-    },
-  ));
-}
+//   runApp(MaterialApp(
+//     title: 'Login Demo',
+//     theme: ThemeData(
+//       primarySwatch: Colors.blue,
+//     ),
+//     initialRoute: '/home',
+//     routes: {
+//       '/login': (context) => LoginPage(),
+//       '/fail': (context) => FailPage(),
+//       '/home': (context) => HomePage(userService: _userService), 
+//     },
+//   ));
+// }
