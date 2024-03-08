@@ -19,13 +19,16 @@ class bottomNavigationBar extends StatefulWidget {
 class _bottomNavigationBarState extends State<bottomNavigationBar> {
   int selectedIndex = 0;
 
-  final UserService _userService = UserService();
+  late final UserService _userService = UserService();                                                                                                                    
 
-  static const List<Widget> _pages = <Widget>[
-    homePage(userService: _userService),
-    likedPage(),
-    settingsPage(),
-  ];
+
+  List<Widget> get _pages {
+    return [
+      HomePage(userService: _userService),  
+      likedPage(),
+      settingsPage(), 
+      ];
+    }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +48,7 @@ class _bottomNavigationBarState extends State<bottomNavigationBar> {
             gap: 8,
             padding: EdgeInsets.all(16),
            
-            tabs: [
+            tabs: [     
               GButton(
                 icon: Icons.home_outlined,
                 text: 'Home',

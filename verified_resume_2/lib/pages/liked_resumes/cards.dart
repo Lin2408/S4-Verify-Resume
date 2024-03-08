@@ -35,7 +35,7 @@ class _UserCardState extends State<UserCard> {
       itemCount: users.length,
       itemBuilder: (context, index) {
         return Swipable(
-          onSwipeRight:(finalPosition) {
+          onSwipeRight: (finalPosition) {
             addToFavorites(users[index]);
           },
           child: Card(
