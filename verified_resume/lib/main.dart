@@ -1,20 +1,19 @@
+import 'package:verified_resume/pages/bottom_navigation.dart';
 import 'package:flutter/material.dart';
 
+
 void main() {
-  runApp(const MainApp());
+  runApp(const myApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class myApp extends StatelessWidget {
+  const myApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello Quinn'),
-        ),
-      ),
+      debugShowCheckedModeBanner: false,
+      home: bottomNavigationBar(),
     );
   }
 }
