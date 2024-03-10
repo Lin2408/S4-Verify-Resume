@@ -6,12 +6,60 @@ class UserService {
   List<User> _favoriteUsers = [];
 
   UserService() {
-    users.add(User(username: 'user1', email: 'user1@example.com', password: 'aaa'));
-    users.add(User(username: 'user2', email: 'user2@example.com', password: 'aaa'));
-    users.add(User(username: 'user3', email: 'user3@example.com', password: 'aaa'));
-    users.add(User(username: 'user4', email: 'user4@example.com', password: 'aaa'));
-    users.add(User(username: 'user5', email: 'user5@example.com', password: 'aaa'));
-    users.add(User(username: 'user6', email: 'user6@example.com', password: 'aaa'));
+users.add(User(
+  username: 'JohnDoe',
+  email: 'john.doe@example.com',
+  password: 'password123',
+  skills: 'Flutter, Dart, UI/UX Design',
+  workExperience: 'Software Engineer at XYZ Corp',
+  education: 'Bachelor of Science in Computer Science',
+));
+
+users.add(User(
+  username: 'JaneSmith',
+  email: 'jane.smith@example.com',
+  password: 'qwerty123',
+  skills: 'Java, Spring Boot, MySQL',
+  workExperience: 'Full Stack Developer at ABC Inc.',
+  education: 'Master of Computer Applications',
+));
+
+users.add(User(
+  username: 'AliceJohnson',
+  email: 'alice.johnson@example.com',
+  password: 'pass1234',
+  skills: 'Python, Django, MongoDB',
+  workExperience: 'Data Scientist at PQR Tech',
+  education: 'Bachelor of Technology in Information Technology',
+));
+
+users.add(User(
+  username: 'BobRoss',
+  email: 'bob.ross@example.com',
+  password: 'happytrees',
+  skills: 'Oil Painting, Landscape Art, Instruction',
+  workExperience: 'Art Instructor at Joyful Studios',
+  education: 'Bachelor of Fine Arts in Painting',
+));
+
+users.add(User(
+  username: 'EmilyWang',
+  email: 'emily.wang@example.com',
+  password: 'p@ssw0rd',
+  skills: 'JavaScript, React, Node.js',
+  workExperience: 'Frontend Developer at XYZ Corp',
+  education: 'Bachelor of Science in Computer Engineering',
+));
+
+users.add(User(
+  username: 'MichaelChang',
+  email: 'michael.chang@example.com',
+  password: 'chang123',
+  skills: 'C++, Data Structures, Algorithms',
+  workExperience: 'Software Engineer at ABC Software Solutions',
+  education: 'Master of Science in Computer Science',
+));
+
   }
 
   List<User> getAllUsers() {

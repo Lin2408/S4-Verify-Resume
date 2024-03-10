@@ -6,7 +6,7 @@ import 'package:swipe_cards/swipe_cards.dart';
 
 class HomePage extends StatefulWidget {
   final UserService userService;
-  
+
   HomePage({required this.userService});
 
   @override
@@ -41,7 +41,8 @@ class _HomePageState extends State<HomePage> {
           width: MediaQuery.of(context).size.width * 0.8,
           height: MediaQuery.of(context).size.height * 0.6,
           child: SwipeCards(
-            matchEngine: MatchEngine(swipeItems: users.map((user) {
+            matchEngine: MatchEngine(
+                swipeItems: users.map((user) {
               return SwipeItem(
                 content: user,
                 likeAction: () {
@@ -70,9 +71,25 @@ class _HomePageState extends State<HomePage> {
             itemBuilder: (BuildContext context, int index) {
               User user = users[index];
               return Card(
-                child: ListTile(
-                  title: Text(user.username),
-                  subtitle: Text(user.email),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Username: ${user.username}',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      SizedBox(height: 5),
+                      Text('Email: ${user.email}'),
+                      SizedBox(height: 5),
+                      Text('Skills: ${user.skills}'),
+                      SizedBox(height: 5),
+                      Text('Work Experience: ${user.workExperience}'),
+                      SizedBox(height: 5),
+                      Text('Education: ${user.education}'),
+                    ],
+                  ),
                 ),
               );
             },
@@ -92,7 +109,8 @@ class _HomePageState extends State<HomePage> {
             likeTag: Container(
               margin: const EdgeInsets.all(15.0),
               padding: const EdgeInsets.all(3.0),
-              decoration: BoxDecoration(border: Border.all(color: Colors.green)),
+              decoration:
+                  BoxDecoration(border: Border.all(color: Colors.green)),
               child: Text('Like'),
             ),
             nopeTag: Container(
@@ -104,7 +122,8 @@ class _HomePageState extends State<HomePage> {
             superLikeTag: Container(
               margin: const EdgeInsets.all(15.0),
               padding: const EdgeInsets.all(3.0),
-              decoration: BoxDecoration(border: Border.all(color: Colors.orange)),
+              decoration:
+                  BoxDecoration(border: Border.all(color: Colors.orange)),
               child: Text('Super Like'),
             ),
           ),
@@ -113,6 +132,3 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
-
-
-
