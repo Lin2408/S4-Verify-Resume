@@ -1,46 +1,63 @@
 // ignore_for_file: prefer_const_constructors, prefer_final_fields
 
 import 'package:flutter/material.dart';
+import 'package:swipe_cards/swipe_cards.dart';
+import 'package:verified_resume_2/pages/business/user_service.dart';
 import 'package:verified_resume_2/pages/liked_resumes/liked_resumes.dart';
+import 'package:verified_resume_2/pages/models/user.dart';
 
-class likedPage extends StatelessWidget {
-  const likedPage({super.key});
-
-    //static List<Widget> _posts = <Widget> (this it what it should be after it is linked to actual widgets)
-   static List _posts =[
-    'post 1',
-    'post 2',
-    'post 3',
-    'post 4',
-    'post 5',
-    'post 6',
-    'post 7',
-    'post 8',
-    'post 9',
-  ];
+class likedPage extends StatefulWidget {
+  const likedPage({super.key, required this.userService});
   
+   final UserService userService;
+
+  @override
+  State<likedPage> createState() => _likedPageState();
+}
+
+class _likedPageState extends State<likedPage> {
+  late List<User> users;
+  late List<User> favoriteUsers;
+
+  @override
+  void initState() {
+    super.initState();
+    users = widget.userService.getAllUsers();
+    favoriteUsers = widget.userService.getFavoriteUsers();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          // Center(
-          //   child: Container(
-          //     height: 100,
-          //     width: 200,
-          //     color: Colors.black,
-          //   ),
-          // ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: _posts.length,
-              itemBuilder: (context, index){
-              return myResume(
-                child: _posts[index],
-              );
-            }),
-          ),
-        ],
+      backgroundColor: Color.fromRGBO(239,239,239, 1),
+      body: ListView.builder(
+        itemCount: users.length,
+        itemBuilder: (context, index) {
+          User user = users[index];
+          return Card(
+            margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+            color: Color.fromRGBO(131,163,243, 1),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Username: ${user.username}',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 5),
+                  Text('Email: ${user.email}'),
+                  SizedBox(height: 5),
+                  Text('Skills: ${user.skills}'),
+                  SizedBox(height: 5),
+                  Text('Work Experience: ${user.workExperience}'),
+                  SizedBox(height: 5),
+                  Text('Education: ${user.education}'),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -9,6 +9,7 @@ class settingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromRGBO(239,239,239, 1),
       body: Center(
         child: ListView(
           children: [
@@ -18,17 +19,16 @@ class settingsPage extends StatelessWidget {
               height: 256,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.grey.shade200,
+                color: Color.fromRGBO(239,239,239, 1),
               ),
               child: Center(
-                child: Icon(Icons.settings_outlined, size: 90,),
+                child: Icon(Icons.settings_outlined, size: 90, color: Color.fromRGBO(73,81,238, 1),),
+              
 
               ),
             ),
-            Center(
-              child: Text('settings Page')
-            ),
             Container(
+              margin: EdgeInsets.only(top: 30),
               padding: const EdgeInsets.symmetric(horizontal: 90),
               child: ElevatedButton(
                 onPressed: () {
@@ -38,7 +38,8 @@ class settingsPage extends StatelessWidget {
                 );
                 },
                 
-                child: Text("log out")),
+                child: Text("log out", selectionColor: Colors.black,
+                )),
             ),
           ],
         ),

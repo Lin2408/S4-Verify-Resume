@@ -33,13 +33,12 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('User Cards'),
-      ),
+      backgroundColor: Color.fromRGBO(239,239,239, 1),
       body: Center(
         child: Container(
+          margin: EdgeInsets.only(top: 30),
           width: MediaQuery.of(context).size.width * 0.8,
-          height: MediaQuery.of(context).size.height * 0.6,
+          height: MediaQuery.of(context).size.height * 0.75,
           child: SwipeCards(
             matchEngine: MatchEngine(
                 swipeItems: users.map((user) {
@@ -71,6 +70,7 @@ class _HomePageState extends State<HomePage> {
             itemBuilder: (BuildContext context, int index) {
               User user = users[index];
               return Card(
+                color: Color.fromRGBO(131,163,243, 1),
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Column(

@@ -25,7 +25,7 @@ class _bottomNavigationBarState extends State<bottomNavigationBar> {
   List<Widget> get _pages {
     return [
       HomePage(userService: _userService),  
-      likedPage(),
+      likedPage(userService: _userService,),
       settingsPage(), 
       ];
     }
@@ -33,31 +33,35 @@ class _bottomNavigationBarState extends State<bottomNavigationBar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromRGBO(239,239,239, 1),
       body: Center(
         child: _pages.elementAt(selectedIndex),
         ),
       bottomNavigationBar: Container(
-        color: Colors.grey.shade100,
+        color: Color.fromRGBO(210,215,217,1),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           child: GNav(
-            backgroundColor: Colors.grey.shade100,
+            backgroundColor: Color.fromRGBO(210,215,217,1),
             color: Colors.black,
             activeColor: Colors.black,
-            tabBackgroundColor: Colors.grey.shade300,
+            tabBackgroundColor: Color.fromRGBO(239,239,239, 1), 
             gap: 8,
             padding: EdgeInsets.all(16),
            
             tabs: [     
               GButton(
+                iconActiveColor: Color.fromRGBO(73,81,238, 1),
                 icon: Icons.home_outlined,
                 text: 'Home',
                 ),
               GButton(
+                iconActiveColor: Color.fromRGBO(73,81,238, 1),
                 icon: Icons.favorite_outline,
                 text: "Liked",
                 ),
               GButton(
+                iconActiveColor: Color.fromRGBO(73,81,238, 1),
                 icon: Icons.settings_outlined,
                 text: "Settings",
                 ), 
