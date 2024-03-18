@@ -63,44 +63,6 @@
 //   }
 // }
 
-// import 'package:flutter/material.dart';
-// import 'package:provider/provider.dart';
-// import 'package:verified_resume_2/pages/business/user_service.dart';
-// import 'package:verified_resume_2/pages/models/user.dart';
-
-// class likedPage extends StatelessWidget {
-//   const likedPage({Key? key}):super(key: key);
-//   @override
-//   Widget build(BuildContext context) {
-//     final userService = Provider.of<UserService>(context);
-//     final favoriteUsers = userService.getFavoriteUsers();
-
-//     return Scaffold(
-//       appBar: AppBar(
-//         title:const Text('Liked Users'),
-//       ),
-//       body: ListView.builder(
-//         itemCount: favoriteUsers.length,
-//         itemBuilder: (context, index) {
-//           final user = favoriteUsers[index];
-//           return ListTile(
-//             title: Text(user.username),
-//             subtitle: Text(user.email),
-//             trailing: IconButton(
-//               icon: Icon(Icons.favorite),
-//               color: Colors.red,
-//               onPressed: () {
-//                 // Toggle favorite status
-//                 userService.addToFavorites(user);
-//               },
-//             ),
-//           );
-//         },
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:verified_resume_2/pages/business/user_service.dart';
@@ -149,7 +111,7 @@ class likedPage extends StatelessWidget {
                       icon: Icon(Icons.favorite),
                       color: Colors.red,
                       onPressed: () {
-                        // Remove from favorites
+                        // Remove
                         userService.removeFromFavorites(user);
                       },
                     ),

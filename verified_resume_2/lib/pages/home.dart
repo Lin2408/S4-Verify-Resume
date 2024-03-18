@@ -42,7 +42,7 @@ import 'package:swipe_cards/swipe_cards.dart';
 //                 likeAction: () {
 //                   favoriteUsers.add(user);
 //                       setState(() {
-//       users.remove(user); 
+//       users.remove(user);
 //     });
 //                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
 //                     content: Text("Liked ${user.username}"),
@@ -133,40 +133,25 @@ import 'package:swipe_cards/swipe_cards.dart';
 // }
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}): super(key: key);
+  const HomePage({Key? key}) : super(key: key);
 
-//   HomePage({required this.userService});
-
-//   @override
-//   _HomePageState createState() => _HomePageState();
-// }
-
-// class _HomePageState extends State<HomePage> {
-//   late List<User> users;
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   users = widget.userService.getAllUsers();
-  // }
-
-    @override
+  @override
   _HomePageState createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
   late List<User> users;
 
-@override
-void initState() {
-  super.initState();
-  final provider = Provider.of<UserService>(context, listen: false);
-  final allUsers = provider.getAllUsers();
-  final favoriteUsers = provider.getFavoriteUsers();
+  @override
+  void initState() {
+    super.initState();
+    final provider = Provider.of<UserService>(context, listen: false);
+    final allUsers = provider.getAllUsers();
+    final favoriteUsers = provider.getFavoriteUsers();
 
-  // Filter out users who are already in the favorite list
-  users = allUsers.where((user) => !favoriteUsers.contains(user)).toList();
-}
+    // Filter
+    users = allUsers.where((user) => !favoriteUsers.contains(user)).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -189,11 +174,11 @@ void initState() {
                 return SwipeItem(
                   content: user,
                   likeAction: () {
-                    // When user swipes to right, add to favorites
+                    // add favorite
                     provider.addToFavorites(user);
-                      setState(() {
-    users.remove(user);
-  });
+                    setState(() {
+                      users.remove(user);
+                    });
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text("Liked ${user.username}"),
@@ -267,7 +252,8 @@ void initState() {
             likeTag: Container(
               margin: const EdgeInsets.all(15.0),
               padding: const EdgeInsets.all(3.0),
-              decoration: BoxDecoration(border: Border.all(color: Colors.green)),
+              decoration:
+                  BoxDecoration(border: Border.all(color: Colors.green)),
               child: Text('Like'),
             ),
             nopeTag: Container(
@@ -279,7 +265,8 @@ void initState() {
             superLikeTag: Container(
               margin: const EdgeInsets.all(15.0),
               padding: const EdgeInsets.all(3.0),
-              decoration: BoxDecoration(border: Border.all(color: Colors.orange)),
+              decoration:
+                  BoxDecoration(border: Border.all(color: Colors.orange)),
               child: Text('Super Like'),
             ),
           ),
