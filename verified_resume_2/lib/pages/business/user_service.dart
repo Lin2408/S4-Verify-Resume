@@ -1,15 +1,18 @@
 
+import 'package:flutter/material.dart';
 import 'package:verified_resume_2/pages/models/user.dart';
+import 'package:flutter/foundation.dart';
 
-class UserService {
+
+class UserService extends ChangeNotifier{
   List<User> users = [];
   List<User> _favoriteUsers = [];
 
   UserService() {
 users.add(User(
-  username: 'JohnDoe',
+  username: 'abc',
   email: 'john.doe@example.com',
-  password: 'password123',
+  password: 'abc',
   skills: 'Flutter, Dart, UI/UX Design',
   workExperience: 'Software Engineer at XYZ Corp',
   education: 'Bachelor of Science in Computer Science',
@@ -63,13 +66,21 @@ users.add(User(
   }
 
   List<User> getAllUsers() {
-    return List<User>.from(users); 
+    return List<User>.from(users);
   }
-    List<User> getFavoriteUsers() {
+
+  List<User> getFavoriteUsers() {
     return List<User>.from(_favoriteUsers);
   }
 
   void addToFavorites(User user) {
     _favoriteUsers.add(user);
+    notifyListeners(); // Notify listeners about the state change
   }
+
+    void removeFromFavorites(User user) {
+    _favoriteUsers.remove(user);
+    notifyListeners(); 
+  }
+  
 }

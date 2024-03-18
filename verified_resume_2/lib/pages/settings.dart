@@ -34,7 +34,7 @@ class settingsPage extends StatelessWidget {
                 onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const myApp())
+                  MaterialPageRoute(builder: (context) => MyApp())
                 );
                 },
                 

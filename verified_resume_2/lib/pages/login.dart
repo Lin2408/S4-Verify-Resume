@@ -16,7 +16,9 @@ class LoginPage extends StatelessWidget {
     );
       Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => bottomNavigationBar()),
+               MaterialPageRoute(
+        builder: (context) => bottomNavigationBar(userService: UserService()),
+      ),
             );
   }
 

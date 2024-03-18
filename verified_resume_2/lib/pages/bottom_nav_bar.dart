@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
 
-
+import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:verified_resume_2/pages/business/user_service.dart';
@@ -10,7 +10,8 @@ import 'package:verified_resume_2/pages/settings.dart';
 
 
 class bottomNavigationBar extends StatefulWidget {
-  const bottomNavigationBar({super.key});
+  final UserService userService;
+ const bottomNavigationBar({Key? key, required this.userService}) : super(key: key);
 
   @override
   State<bottomNavigationBar> createState() => _bottomNavigationBarState();
@@ -24,8 +25,8 @@ class _bottomNavigationBarState extends State<bottomNavigationBar> {
 
   List<Widget> get _pages {
     return [
-      HomePage(userService: _userService),  
-      likedPage(userService: _userService,),
+      HomePage(),  
+      likedPage(),
       settingsPage(), 
       ];
     }
