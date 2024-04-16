@@ -1,4 +1,4 @@
-package com.example.verified_resume_3
+package com.example.verified_resume_2
 
 import io.flutter.embedding.android.FlutterActivity
 
