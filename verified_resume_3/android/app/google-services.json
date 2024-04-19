@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "502793895667",
+    "firebase_url": "https://verified-resume-5e6a0-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "verified-resume-5e6a0",
+    "storage_bucket": "verified-resume-5e6a0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502793895667:android:270a2dcacafe4a25c5c186",
+        "android_client_info": {
+          "package_name": "com.example.verified_resume_2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIdCYDjc2rpXS13TAc8lPTffetbq6XX_o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
