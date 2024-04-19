@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "961074549903",
+    "project_id": "crud-tutorial-e7e02",
+    "storage_bucket": "crud-tutorial-e7e02.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:961074549903:android:04b91184b7ade45de20cfa",
+        "android_client_info": {
+          "package_name": "com.example.verified_resume_server"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeFZiJY4-GONa0vy0q8TVPDWPV9xTFb7o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
