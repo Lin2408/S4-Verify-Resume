@@ -21,9 +21,9 @@ class UserCard extends StatelessWidget {
               return SwipeItem(
                 content: resume,
                 likeAction: () {
-                  userService.addToFavorites(resume);
+                  // userService.addToFavorites(resume);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
+                    const SnackBar(
                       content: Text("Liked "),
                       duration: Duration(milliseconds: 500),
                     ),
@@ -31,16 +31,8 @@ class UserCard extends StatelessWidget {
                 },
                 nopeAction: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
+                    const SnackBar(
                       content: Text("Nope "),
-                      duration: Duration(milliseconds: 500),
-                    ),
-                  );
-                },
-                superlikeAction: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text("Superliked "),
                       duration: Duration(milliseconds: 500),
                     ),
                   );
@@ -96,7 +88,7 @@ class UserCard extends StatelessWidget {
           },
           onStackFinished: () {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
+              const SnackBar(
                 content: Text("Stack Finished"),
                 duration: Duration(milliseconds: 500),
               ),

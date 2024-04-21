@@ -169,3 +169,16 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 }
+
+
+  // Future<void> fetchResumesFromFirestore() async {
+  //   try {
+  //     final querySnapshot = await resumesCollection.get();
+  //     resumes = querySnapshot.docs
+  //         .map((doc) => UserResume.fromFirestore(doc.data() as Map<String, dynamic>)) // Explicit cast to Map<String, dynamic>
+  //         .toList();
+  //     notifyListeners();
+  //   } catch (e) {
+  //     print('Error fetching resumes: $e');
+  //   }
+  // }
