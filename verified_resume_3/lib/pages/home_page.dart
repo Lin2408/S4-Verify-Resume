@@ -18,7 +18,7 @@ class HomePage extends StatelessWidget {
         title: const Text('H O M E'),
       ),
       drawer: const MyDrawer(),
-      body:  Padding(
+      body: Padding(
         padding: const EdgeInsets.all(25.0),
         child: Column(
           children: [
