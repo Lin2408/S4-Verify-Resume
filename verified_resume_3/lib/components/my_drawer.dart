@@ -68,7 +68,7 @@ class MyDrawer extends StatelessWidget {
               ),
             
               // Create resume tile (for employees)
-              if (userType == 'Employee')
+              if (userType == 'employee')
                 Padding(
                   padding: const EdgeInsets.only(left: 25, top: 25),
                   child: ListTile(
@@ -87,7 +87,7 @@ class MyDrawer extends StatelessWidget {
                 ),
 
               // Requests tile (for employers/HR)
-              if (userType == 'Employer/HR')
+              if (userType == 'employer/hr')
                 Padding(
                   padding: const EdgeInsets.only(left: 25, top: 25),
                   child: ListTile(
