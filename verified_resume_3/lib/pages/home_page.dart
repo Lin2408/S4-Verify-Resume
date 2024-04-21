@@ -1,13 +1,14 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:verified_resume_2/components/my_drawer.dart';
 import 'package:verified_resume_2/components/my_list_tile.dart';
 import 'package:verified_resume_2/database/firestore.dart';
+import 'package:verified_resume_2/components/my_card.dart'; 
+import 'package:verified_resume_2/business/user_service.dart';
 
 class HomePage extends StatelessWidget {
-   HomePage({super.key});
+   HomePage({Key? key});
 
-  //firestore acces
+  // Firestore access
   final FirestoreDatabase database = FirestoreDatabase();
 
   @override
@@ -21,54 +22,42 @@ class HomePage extends StatelessWidget {
         padding: const EdgeInsets.all(25.0),
         child: Column(
           children: [
-            // display user resume data
-            StreamBuilder(
-              stream: database.getUserResumeStream(),
-              builder: (context, snapshot) {
-                // show loading circle
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
-                }
-                
-                // Cast snapshot.data to QuerySnapshot and retrieve docs
-                final resumeDatas = snapshot.data!.docs;
+            // Display user resume data using UserCard
+            Expanded(
+              child: StreamBuilder(
+  stream: database.getUserResumeStream(),
+  builder: (context, snapshot) {
+    // Show loading circle
+    if (snapshot.connectionState == ConnectionState.waiting) {
+      return const Center(
+        child: CircularProgressIndicator(),
+      );
+    }
 
-                
-                // no data
-        
-                if (snapshot.data == null || resumeDatas.isEmpty) {
-                    return const Center(
-                      child: Text("No resume created."),
-                    );
-                  }
-        
-              // return list
-              return Expanded(
-                  child: ListView.builder(
-                    itemCount: resumeDatas.length,
-                    itemBuilder:(context, index) {
-                      // get each individual resumeDatas
-                      final resumeData = resumeDatas[index];
-                  
-                      // Extract resume data
-                        String name = resumeData['Name'];
-                        int age = resumeData['Age'];
-                        String language = resumeData['Language'];
-                        Timestamp timestamp = resumeData['TimeStamp'];
-                  
-                      // return as a list tile
-                      return MyListTile(
-                        title: name, 
-                        subTitle: language, 
-                        numberValue: age,);
-                    },
-                  ),
-                );
-              }
-            )
-        ],),
+    // Cast snapshot.data to QuerySnapshot and retrieve docs
+    final resumeDatas = snapshot.data!.docs;
+
+    // No data
+    if (snapshot.data == null || resumeDatas.isEmpty) {
+      return const Center(
+        child: Text("No resume created."),
+      );
+    }
+
+    // Print the name of each resume while fetching
+    for (var resumeData in resumeDatas) {
+      String goal = resumeData['goal'];
+      print('Fetching resume: $goal');
+    }
+
+    // Return UserCard component
+    return UserCard();
+  },
+),
+
+            ),
+          ],
+        ),
       ),
     );
   }

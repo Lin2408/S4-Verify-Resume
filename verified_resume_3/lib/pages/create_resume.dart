@@ -35,7 +35,7 @@ class CreateResume extends StatelessWidget {
       String degree = degreeController.text;
       database.addResume(
         name,
-        age,
+        age.toString(),
         language,
         skill,
         intro,

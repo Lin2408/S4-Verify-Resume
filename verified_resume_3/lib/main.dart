@@ -8,29 +8,34 @@ import 'package:verified_resume_2/pages/home_page.dart';
 import 'package:verified_resume_2/pages/profile_page.dart';
 import 'package:verified_resume_2/themes/dark_theme.dart';
 import 'package:verified_resume_2/themes/light_theme.dart';
+import 'package:provider/provider.dart';
+import 'package:verified_resume_2/business/user_service.dart';
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({Key? key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: const AuthPage(),
-      theme: lightMode,
-      darkTheme: darkMode,
-      routes: {
-        'login_register_page':(context) => const LoginOrRegister(),
-        'home_page':(context) =>  HomePage(),
-        'profile_page': (context) =>  const ProfilePage(),
-        'create_resume_page': (context) => CreateResume(),
-      },
+    return ChangeNotifierProvider(
+      create: (_) => UserService(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: const AuthPage(),
+        theme: lightMode,
+        darkTheme: darkMode,
+        routes: {
+          'login_register_page': (_) => const LoginOrRegister(),
+          'home_page': (_) => HomePage(), // Removed 'const' keyword
+          'profile_page': (_) => const ProfilePage(),
+          'create_resume_page': (_) => CreateResume(), // Removed 'const' keyword
+        },
+      ),
     );
   }
 }
