@@ -14,19 +14,19 @@ class ProfilePage extends StatefulWidget {
   State<ProfilePage> createState() => _ProfilePageState();
 }
 
- //firestore acces
+//firestore access
 final FirestoreDatabase database = FirestoreDatabase();
 
 class _ProfilePageState extends State<ProfilePage> {
-  // current loggid in user
+  // current logged in user
   User? currentUser = FirebaseAuth.instance.currentUser;
 
   // future to fetch user details
   Future<DocumentSnapshot<Map<String, dynamic>>> getUserDetails() async {
     return await FirebaseFirestore.instance
-    .collection("Users")
-    .doc(currentUser!.email)
-    .get();
+        .collection("Users")
+        .doc(currentUser!.email)
+        .get();
   }
 
   @override
@@ -48,7 +48,7 @@ class _ProfilePageState extends State<ProfilePage> {
           }
           // data received
           else if (snapshot.hasData) {
-            // estract data
+            // extract data
             Map<String, dynamic>? user = snapshot.data!.data();
 
             return Center(
@@ -58,50 +58,51 @@ class _ProfilePageState extends State<ProfilePage> {
                   const Padding(
                     padding: EdgeInsets.only(
                       top: 50.0,
-                      left: 25,),
+                      left: 25,
+                    ),
                     child: Row(
                       children: [
                         MyBackButton(),
                       ],
                     ),
                   ),
-                  
-                  const SizedBox(height: 25,),
+
+                  const SizedBox(height: 25),
 
                   //profile pic
                   Container(
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.primary,
-                      borderRadius: BorderRadius.circular(60)
-                      ),
-                      padding: const EdgeInsets.all(25),
+                      borderRadius: BorderRadius.circular(60),
+                    ),
+                    padding: const EdgeInsets.all(25),
                     child: const Icon(
                       Icons.person,
-                      size: 64,  
+                      size: 64,
                     ),
                   ),
 
-                  const SizedBox(height: 25,),
+                  const SizedBox(height: 25),
                   //username
                   Text(
                     user!['username'],
                     style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                    ),  
+                    ),
                   ),
 
-                  const SizedBox(height: 10,),
+                  const SizedBox(height: 10),
 
                   // email
                   Text(
                     user['email'],
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.inversePrimary,
-                    ),   
+                    ),
                   ),
 
-                  const SizedBox(height: 25,),
+                  const SizedBox(height: 25),
 
                   // display user resume data
                   StreamBuilder(
@@ -151,14 +152,12 @@ class _ProfilePageState extends State<ProfilePage> {
                       return Padding(
                         padding: const EdgeInsets.all(25),
                         child: MyListTile(
-                          title: resumeData['Name'],
-                          subTitle: resumeData['Language'],
-                          numberValue: resumeData['Age'],
+                          title: resumeData['gender'],
+                          subTitle: resumeData['goal'],
                         ),
                       );
                     },
                   )
-
                 ],
               ),
             );

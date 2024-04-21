@@ -22,23 +22,32 @@ final CollectionReference userResumes =
   FirebaseFirestore.instance.collection('UserResumes');
 
   // post message
-  Future<void> addResume(String name, int age, String language, String skill, String intro, String experience, String degree) {
-    return userResumes.doc(user!.email).set({
-      'Name': name,
-      'Age': age,
-      'Language': language,
-      'Skill': skill,
-      'Intro': intro,
-      'Experience': experience,
-      'Degree': degree,
-      'TimeStamp': Timestamp.now(),
+  Future<void> addResume(
+    String skills, 
+    String goal, 
+    String workExperience, 
+    String education, 
+    String status, 
+    String gender,
+    String name,
+    ) {
+     return userResumes.doc(user!.email).set({
+      'skills': skills,
+      'goal': goal,
+      'workexperience': workExperience,
+      'education': education,
+      'timeStamp': Timestamp.now(),
+      'status': status,
+      'gender': gender,
+      'name': name,
     });
   }
 
-    // Read user resumes from database
   Stream<QuerySnapshot> getUserResumeStream() {
-  final userResumeStream = userResumes.snapshots();
-
-  return userResumeStream;
-  }
+    final userResumeStream = FirebaseFirestore.instance
+        .collection('UserResumes')
+        .orderBy('TimeStamp')
+        .snapshots();
+    return userResumeStream;
+    }
 }

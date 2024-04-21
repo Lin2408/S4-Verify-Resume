@@ -84,7 +84,7 @@ class _RegisterPageState extends State<RegisterPage> {
         .set({
           'email': userCredential.user!.email,
           'username': usernameController.text,
-          'userType': selectedUserType,
+          'usertype': selectedUserType,
         });
     }
   }
@@ -177,11 +177,11 @@ class _RegisterPageState extends State<RegisterPage> {
                 },
                 items: const [
                   DropdownMenuItem(
-                    value: 'Employee',
+                    value: 'employee',
                     child: Text('Employee'),
                   ),
                   DropdownMenuItem(
-                    value: 'Employer/HR',
+                    value: 'employer/hr',
                     child: Text('Employer/HR'),
                   ),
                 ],
