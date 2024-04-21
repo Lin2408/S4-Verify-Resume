@@ -6,7 +6,7 @@ This database stores posts that users have published in the app.
 it is stored in a collection called Posts in firebase
 
 each psot contains;
-- a message
+a message
 . email of user
 . timestamp
 

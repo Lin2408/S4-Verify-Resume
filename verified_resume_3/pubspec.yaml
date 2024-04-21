@@ -12,6 +12,7 @@ dependencies:
   firebase_core: ^2.30.0
   flutter:
     sdk: flutter
+  flutter_rating_bar: ^4.0.1
   flutter_swipable: ^1.2.1
   get: ^4.6.6
   google_nav_bar: ^5.0.6
@@ -26,3 +27,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/Female.png
+    - assets/Male.png
